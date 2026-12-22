@@ -1,0 +1,5 @@
+/* KaTeX sizing inside slides. Wide display formulas scroll sideways on narrow
+   screens rather than overflowing the slide card. */
+.tex .katex { font-size: 1.1em; }
+.tex-display { display: block; }
+.tex-display .katex-display { margin: 0.6em 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }

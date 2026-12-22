@@ -1,0 +1,22 @@
+Copied from AITutor/frontend/src by tools/pull-renderer.mjs on 2026-12-22T17:08:28.161Z:
+api/types.ts
+theme/index.ts
+lib/math.ts
+components/Markdown.tsx
+components/math/MathText.tsx
+components/math/Tex.tsx
+components/math/index.ts
+components/math/mathContext.ts
+components/math/rehypeMathTokens.ts
+components/math/tex.css
+components/slides/SlideView.tsx
+components/slides/SlideFrame.tsx
+components/slides/TitleSlide.tsx
+components/slides/SectionSlide.tsx
+components/slides/ContentSlide.tsx
+components/slides/ExampleSlide.tsx
+components/slides/SummarySlide.tsx
+components/slides/Bullets.tsx
+components/slides/SlideMediaView.tsx
+components/slides/SlideNotes.tsx
+components/slides/SlideFit.ts
