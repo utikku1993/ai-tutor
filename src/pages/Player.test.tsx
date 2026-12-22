@@ -69,4 +69,38 @@ describe('Player', () => {
     renderPlayer()
     expect(await screen.findByText('3 / 3')).toBeInTheDocument()
   })
+
+  it('goes full screen in landscape, shows the scaled stage, and unlocks on exit', async () => {
+    const lock = vi.fn(async () => {})
+    const unlock = vi.fn()
+    Object.defineProperty(window.screen, 'orientation', {
+      configurable: true, value: { lock, unlock },
+    })
+    Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: true })
+    let fsEl: Element | null = null
+    Object.defineProperty(document, 'fullscreenElement', { configurable: true, get: () => fsEl })
+    HTMLElement.prototype.requestFullscreen = async function () {
+      fsEl = this
+      document.dispatchEvent(new Event('fullscreenchange'))
+    }
+    document.exitFullscreen = async () => {
+      fsEl = null
+      document.dispatchEvent(new Event('fullscreenchange'))
+    }
+
+    renderPlayer()
+    await screen.findByText('Opening')
+    fireEvent.click(screen.getByRole('button', { name: /Full screen/ }))
+    expect(await screen.findByTestId('fullscreen-stage')).toBeInTheDocument()
+    expect(lock).toHaveBeenCalledWith('landscape')
+    expect(screen.getByText('Slide 1 of 3')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next slide' }))
+    expect(await screen.findByText('Slide 2 of 3')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /Exit full screen/ }))
+    await waitFor(() => expect(screen.queryByTestId('fullscreen-stage')).not.toBeInTheDocument())
+    expect(unlock).toHaveBeenCalled()
+    expect(screen.getByText('2 / 3')).toBeInTheDocument()
+  })
 })
