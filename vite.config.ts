@@ -13,7 +13,7 @@ function serviceWorker(): Plugin {
     generateBundle(_opts, bundle) {
       // .ttf/.woff KaTeX fonts are fallbacks Chrome never loads (it uses .woff2).
       const built = Object.keys(bundle).filter((f) => !/\.(map|ttf|woff)$/.test(f))
-      const statics = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png']
+      const statics = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/icon.svg', 'icons/favicon-32.png', 'icons/apple-touch-icon.png']
       const files = [...statics, ...built.filter((f) => f !== 'index.html')]
       const version = Buffer.from(built.sort().join('|')).toString('base64').replace(/[^A-Za-z0-9]/g, '').slice(-16)
       const src = readFileSync(new URL('./sw.template.js', import.meta.url), 'utf8')
